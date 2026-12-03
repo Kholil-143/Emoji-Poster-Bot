@@ -1,0 +1,19 @@
+[Unit]
+Description=Kholil Premium Emoji Poster Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/emoji-poster-bot
+ExecStart=/home/hatch/workspace/emoji-poster-bot/.venv/bin/python /home/hatch/workspace/emoji-poster-bot/bot.py
+Restart=always
+RestartSec=5
+EnvironmentFile=/home/hatch/workspace/emoji-poster-bot/.env
+Environment=NO_PROXY=localhost,127.0.0.1
+Environment=no_proxy=localhost,127.0.0.1
+StandardOutput=append:/home/hatch/workspace/emoji-poster-bot/bot.log
+StandardError=append:/home/hatch/workspace/emoji-poster-bot/bot.log
+
+[Install]
+WantedBy=multi-user.target
